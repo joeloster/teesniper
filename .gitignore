@@ -141,3 +141,4 @@ vite.config.ts.timestamp-*
 .DS_Store
 consts.js
 notes.txt
+db.db
