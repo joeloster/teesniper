@@ -1,12 +1,11 @@
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS watches;
-DROP TABLE IF EXISTS clubs;
 DROP TABLE IF EXISTS courses;
 
 CREATE TABLE users (
     id TEXT PRIMARY KEY,
     email VARCHAR(255) UNIQUE NOT NULL,
-    password VARCHAR(255) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -34,8 +33,8 @@ CREATE TABLE courses (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO users (id, email, password) VALUES ('123', 'joel.osterdahl16@gmail.com', 'joel123');
-INSERT INTO users (id, email, password) VALUES ('456', 'joel.osterdahl@icloud.com', 'joel123');
+-- INSERT INTO users (id, email, password_hash) VALUES ('123', 'joel.osterdahl16@gmail.com', 'Joel12345');
+-- INSERT INTO users (id, email, password_hash) VALUES ('456', 'joel.osterdahl@icloud.com', 'Joel12345');
 
 INSERT INTO courses (id, name, club_id, club_name, origin_url) VALUES ('98369cac-d4bb-4671-931f-db10201ba1a5', 'Trockshammar 18-hål', '13794bff-9231-4dd9-bea0-283076683c0e', 'Trockshammar GK', 'https://www.troxhammargk.se');
 INSERT INTO courses (id, name, club_id, club_name, origin_url) VALUES ('6ef4963d-b67c-4071-ad8d-38550aeddbb6', 'Trockshammar 12-hål', '13794bff-9231-4dd9-bea0-283076683c0e', 'Trockshammar GK', 'https://www.troxhammargk.se');

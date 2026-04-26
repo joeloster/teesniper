@@ -37,12 +37,15 @@ async function workflow() {
 	}
 
 	for (const [key, watchesForDateAndCourse] of watchesByDateAndCourse) {
-		const courseId = key.split("|||")[1];
+		const [date, courseId] = key.split("|||");
 		const responseForDateAndCourse = responseByDateAndCourse.get(key);
 
 		for (const watch of watchesForDateAndCourse) {
 			const matches = responseForDateAndCourse.filter(
-				(res) => res.availablity.availableSlots >= watch.players && isTimeOverlap(res.time, watch),
+				(res) =>
+					res.availablity.bookable &&
+					res.availablity.availableSlots >= watch.players &&
+					isTimeOverlap(res.time, watch),
 			);
 
 			if (matches.length > 0) {
@@ -59,7 +62,7 @@ async function workflow() {
 					html: `
 						<p>Tjena! Nu finns det tillgängliga starttider som du bevakat:</p>
 						<p><strong>${matchingTimes.join(", ")}</strong></p>
-						<p>på <strong>${course.name}</strong></p>
+						<p>på <strong>${course.name}</strong> den <strong>${date}</strong></p>
 						<a href="${course.origin_url}">Gå till klubbens hemisda</a>
 						`,
 				});

@@ -13,5 +13,3 @@ function isTimeOverlap(apiTime, watch) {
 }
 
 export default isTimeOverlap;
-
-// kollar om tid från ett api objekt ligger mellan tiderna för en watch.

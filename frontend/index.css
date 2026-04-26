@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+button {
+    cursor: pointer;
+}
+
+@theme {
+    --color-primary: #364153;
+    --color-secondary: #99a1af;
+    --color-brand: #000;
+}
+

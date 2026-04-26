@@ -1,0 +1,32 @@
+import { useRef } from "react";
+import ChevronDown from "../icons/ChevronDown.jsx";
+import LoginPanel from "../components/LoginPanel.jsx";
+
+function LandingPage() {
+	const loginRef = useRef(null);
+
+	return (
+		<div className="w-full">
+			<div className="h-screen w-full flex flex-col items-center justify-center">
+				<div className="mt-auto flex flex-col items-center gap-2 px-4">
+					<div className="text-brand text-4xl tracking-wider">GolfWatch</div>
+					<div className="text-primary text-xl text-center">
+						Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
+					</div>
+				</div>
+				<button
+					className="mb-6 mt-auto flex flex-col items-center text-primary animate-bounce opacity-70 hover:opacity-100"
+					onClick={() => loginRef.current.scrollIntoView({ behavior: "smooth" })}
+				>
+					<p>Sign in</p>
+					<ChevronDown size="18" />
+				</button>
+			</div>
+			<div ref={loginRef} className="h-screen w-full flex items-center justify-center">
+				<LoginPanel />
+			</div>
+		</div>
+	);
+}
+
+export default LandingPage;
