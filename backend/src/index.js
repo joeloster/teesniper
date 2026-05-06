@@ -2,7 +2,6 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import router from "./router.js";
-import workflow from "./funcs/workflow.js";
 import { triggerWorkflow } from "./funcs/cronJobs.js";
 import { cleanupWatches } from "./funcs/cronJobs.js";
 
@@ -22,7 +21,7 @@ app.use("/api", router);
 triggerWorkflow();
 cleanupWatches();
 
-const port = 3029;
-app.listen(port, () => {
-	console.log(`Running on port ${port}`);
+const PORT = 3029;
+app.listen(PORT, () => {
+	console.log(`Running on port ${PORT}`);
 });
