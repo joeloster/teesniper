@@ -3,7 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
-import router from "./router";
+import router from "./router.js";
 import { triggerWorkflow, cleanupWatches } from "./funcs/cronJobs.js";
 
 const filename = fileURLToPath(import.meta.url);

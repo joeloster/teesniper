@@ -46,9 +46,6 @@ export function createWatch(userId, date, fromStartTime, toStartTime, players, c
 	).run(crypto.randomUUID(), userId, date, fromStartTime, toStartTime, players, courseId);
 }
 
-// filterara på is_active i frontend
-// använd pagination med react-queryi frontend
-// hömtar inte watches som är avaktiverade och mer än 3 dagar gamla
 export function getUserWatches(userId) {
 	return db
 		.prepare(
