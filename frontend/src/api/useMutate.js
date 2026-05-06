@@ -15,4 +15,9 @@ function useMutate(endpoint, method, options = {}) {
 export default useMutate;
 
 // const { mutate, isPending } = useMutate("users", "POST");
-// mutate({email: snjqskqd, password: wdkbwjdbwk})
+
+// body --> mutate({email: snjqskqd, password: wdkbwjdbwk})
+
+// params --> mutate() och skicka med värde i endpoint som param
+
+// om används i samma fil, maskera dom: const { mutate: createWatch } = useMutate("/createWatch", "POST")

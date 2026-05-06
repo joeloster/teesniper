@@ -52,11 +52,17 @@ function LoginPanel() {
 						className="px-2 text-sm border border-gray-300 rounded-lg p-1.5 w-full"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
+						onKeyDown={(e) => {
+							if (e.key == "Enter" && isValidCredentials) {
+								handleCredentials(email, password);
+							}
+						}}
 					/>
 				</div>
 
 				<div className="flex flex-col gap-1">
 					<p className="text-sm">Lösenord</p>
+					<p className="text-secondary text-xs">Minst 8 tecken varav minst en stor bokstav och en siffra</p>
 					<div className="relative">
 						<input
 							type={showPassword ? "text" : "password"}
@@ -64,6 +70,11 @@ function LoginPanel() {
 							className="px-2 text-sm border border-gray-300 rounded-lg p-1.5 w-full"
 							value={password}
 							onChange={(e) => setPassword(e.target.value)}
+							onKeyDown={(e) => {
+								if (e.key == "Enter" && isValidCredentials) {
+									handleCredentials(email, password);
+								}
+							}}
 						/>
 						<button
 							onClick={() => setShowPassword((prev) => !prev)}

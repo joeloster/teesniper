@@ -2,7 +2,7 @@ import db from "../db.js";
 import getTimeTable from "./getTimeTable.js";
 import formatToSwedishTime from "./formatToSwedishTime.js";
 import isTimeOverlap from "./isTimeOverlap.js";
-import { getAllActiveWatches, getUser, deactivateAndNotifyWatch } from "./queries.js";
+import { getAllActiveWatches, deactivateAndNotifyWatch, getUserById } from "./queries.js";
 import resend from "../resend.js";
 import { DEV_EMAIL } from "../consts.js";
 import { getCourse } from "./queries.js";
@@ -52,7 +52,7 @@ async function workflow() {
 				const matchingTimes = matches.map((match) => formatToSwedishTime(match.time).split(" ")[1]);
 				console.log(matchingTimes);
 
-				const user = getUser(watch.user_id);
+				const user = getUserById(watch.user_id);
 				const course = courseCache.get(courseId);
 
 				const response = await resend.emails.send({
@@ -62,6 +62,7 @@ async function workflow() {
 					html: `
 						<p>Tjena! Nu finns det tillgängliga starttider som du bevakat:</p>
 						<p><strong>${matchingTimes.join(", ")}</strong></p>
+						<p>för <strong>${watch.players}</strong> personer</p>
 						<p>på <strong>${course.name}</strong> den <strong>${date}</strong></p>
 						<a href="${course.origin_url}">Gå till klubbens hemisda</a>
 						`,

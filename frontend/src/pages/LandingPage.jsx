@@ -9,10 +9,11 @@ function LandingPage() {
 		<div className="w-full">
 			<div className="h-screen w-full flex flex-col items-center justify-center">
 				<div className="mt-auto flex flex-col items-center gap-2 px-4">
-					<div className="text-brand text-4xl tracking-wider">GolfWatch</div>
-					<div className="text-primary text-xl text-center">
-						Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
-					</div>
+					<p className="text-brand text-4xl tracking-wider">GolfWatch</p>
+					<p className="text-primary text-xl text-center">
+						Bevaka starttider på dina favorit klubbar - missa aldrig en tid
+					</p>
+					<p className="text-primary text-xs text-center mt-4">v1.0 - Trockshammar GK</p>
 				</div>
 				<button
 					className="mb-6 mt-auto flex flex-col items-center text-primary animate-bounce opacity-70 hover:opacity-100"

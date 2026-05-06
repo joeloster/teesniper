@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import { isValidEmail, isValidPassword } from "./credentials_validation.js";
-import { getUser } from "../funcs/queries.js";
+import { getUserByEmail } from "../funcs/queries.js";
 import { JWT_SECRET } from "../consts.js";
 
 async function login(req, res) {
@@ -21,7 +21,7 @@ async function login(req, res) {
 		}
 
 		const normalizedEmail = email.toLowerCase().trim();
-		const user = getUser(normalizedEmail);
+		const user = getUserByEmail(normalizedEmail);
 
 		if (!user) {
 			return res.status(400).json({ message: "Invalid credentials" });
@@ -33,7 +33,7 @@ async function login(req, res) {
 			return res.status(400).json({ message: "Invalid credentials" });
 		}
 
-		const token = jwt.sign({ userId: user.id }, JWT_SECRET, {
+		const token = jwt.sign({ userId: user.id, email: normalizedEmail }, JWT_SECRET, {
 			expiresIn: "7d",
 		});
 

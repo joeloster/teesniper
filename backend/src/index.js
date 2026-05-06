@@ -19,12 +19,8 @@ app.use(
 
 app.use("/api", router);
 
-setTimeout(async () => {
-	await workflow();
-}, 2000);
-
-// triggerWorkflow();
-// cleanupWatches();
+triggerWorkflow();
+cleanupWatches();
 
 const port = 3029;
 app.listen(port, () => {

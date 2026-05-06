@@ -31,7 +31,7 @@ async function register(req, res) {
 		const passwordHash = await bcrypt.hash(password, 10);
 		createUser(userId, normalizedEmail, passwordHash);
 
-		const token = jwt.sign({ userId: userId }, JWT_SECRET, {
+		const token = jwt.sign({ userId: userId, email: normalizedEmail }, JWT_SECRET, {
 			expiresIn: "7d",
 		});
 

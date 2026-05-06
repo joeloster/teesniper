@@ -33,11 +33,5 @@ CREATE TABLE courses (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- INSERT INTO users (id, email, password_hash) VALUES ('123', 'joel.osterdahl16@gmail.com', 'Joel12345');
--- INSERT INTO users (id, email, password_hash) VALUES ('456', 'joel.osterdahl@icloud.com', 'Joel12345');
-
 INSERT INTO courses (id, name, club_id, club_name, origin_url) VALUES ('98369cac-d4bb-4671-931f-db10201ba1a5', 'Trockshammar 18-hål', '13794bff-9231-4dd9-bea0-283076683c0e', 'Trockshammar GK', 'https://www.troxhammargk.se');
 INSERT INTO courses (id, name, club_id, club_name, origin_url) VALUES ('6ef4963d-b67c-4071-ad8d-38550aeddbb6', 'Trockshammar 12-hål', '13794bff-9231-4dd9-bea0-283076683c0e', 'Trockshammar GK', 'https://www.troxhammargk.se');
-
-INSERT INTO watches (id, user_id, date, from_start_time, to_start_time, players, course_id) VALUES ('watch1', '123', '2026-04-24', '12:00:00', '14:00:00', 2, '98369cac-d4bb-4671-931f-db10201ba1a5');
-INSERT INTO watches (id, user_id, date, from_start_time, to_start_time, players, course_id) VALUES ('watch2', '456', '2026-05-12', '06:00:00', '08:00:00', 2, '6ef4963d-b67c-4071-ad8d-38550aeddbb6');

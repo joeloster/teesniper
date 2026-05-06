@@ -7,4 +7,4 @@ export function isValidPassword(password) {
 	const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
 	return passwordRegex.test(password);
 }
-// minst 8 tecken varav minst en stor och en siffra
+// minst 8 tecken varav minst en stor bokstav och en siffra

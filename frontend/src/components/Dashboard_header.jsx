@@ -1,0 +1,45 @@
+import { useState, useEffect } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useAuthContext } from "../misc/AuthContext.jsx";
+import useMutate from "../api/useMutate.js";
+import Logout from "../icons/Logout.jsx";
+
+function Dashboard_header() {
+	const [activeLogout, setActiveLogout] = useState(false);
+	const { email } = useAuthContext();
+	const { mutate } = useMutate("logout", "POST");
+	const navigate = useNavigate();
+
+	function logout() {
+		mutate();
+		navigate("/");
+	}
+
+	useEffect(() => {
+		if (activeLogout) {
+			setTimeout(() => {
+				setActiveLogout(false);
+			}, 2000);
+		}
+	}, [activeLogout]);
+
+	return (
+		<div className="flex items-center justify-between p-3 fixed top-0 z-10 w-full bg-white h-[3.5rem]">
+			<a href="/" className="text-2xl hover:text-primary/80">
+				GolfWatch
+			</a>
+			<div className="flex items-center gap-4">
+				{activeLogout && (
+					<button onClick={() => logout()} className="text-red-800">
+						<Logout size="20" />
+					</button>
+				)}
+				<button onClick={() => setActiveLogout((prev) => !prev)} className="hover:text-primary/80">
+					{email.split("@")[0]}
+				</button>
+			</div>
+		</div>
+	);
+}
+
+export default Dashboard_header;
