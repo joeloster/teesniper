@@ -19,7 +19,7 @@ function Dashboard_header() {
 		if (activeLogout) {
 			setTimeout(() => {
 				setActiveLogout(false);
-			}, 2000);
+			}, 3000);
 		}
 	}, [activeLogout]);
 

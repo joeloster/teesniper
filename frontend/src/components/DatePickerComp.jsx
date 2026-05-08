@@ -9,9 +9,25 @@ function DatePickerComp({ callbackFn: setDate, callbackValue: date }) {
 			<DatePicker
 				value={date}
 				onChange={(v) => setDate(v)}
-				sx={{
-					width: "100%",
-					background: "white",
+				slotProps={{
+					textField: {
+						sx: {
+							width: "100%",
+							"& .MuiPickersOutlinedInput-root": {
+								background: "#f3f4f6",
+								borderRadius: "16px",
+								"& fieldset": {
+									border: "none",
+								},
+								"&:hover fieldset": {
+									border: "none",
+								},
+								"&.Mui-focused fieldset": {
+									border: "none",
+								},
+							},
+						},
+					},
 				}}
 			/>
 		</LocalizationProvider>

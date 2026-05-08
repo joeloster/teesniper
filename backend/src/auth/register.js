@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
-import { isValidEmail, isValidPassword } from "./credentials_validation.js";
+import { isValidEmail, isValidPassword } from "./credentialsValidation.js";
 import { createUser, checkDuplicateEmail } from "../funcs/queries.js";
 import { JWT_SECRET } from "../consts.js";
 
@@ -18,7 +18,7 @@ async function register(req, res) {
 
 		if (!isValidPassword(password)) {
 			return res.status(400).json({
-				message: "Password must be at least 8 characters, contain one uppercase letter and one number",
+				message: "Invalid password format",
 			});
 		}
 

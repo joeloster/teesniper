@@ -38,7 +38,7 @@ function WatchCard({ watch }) {
 	}
 
 	return (
-		<div className="flex gap-2 bg-white text-sm p-1 px-2 rounded">
+		<div className="flex gap-2 bg-secondary text-sm p-3 rounded-xl">
 			<div className="flex flex-col gap-3 w-full">
 				<div className="flex items-center gap-2">
 					<div

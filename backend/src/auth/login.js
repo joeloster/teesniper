@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
-import { isValidEmail, isValidPassword } from "./credentials_validation.js";
+import { isValidEmail, isValidPassword } from "./credentialsValidation.js";
 import { getUserByEmail } from "../funcs/queries.js";
 import { JWT_SECRET } from "../consts.js";
 

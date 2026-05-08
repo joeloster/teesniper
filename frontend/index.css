@@ -6,6 +6,15 @@ button {
 
 @theme {
     --color-primary: #364153;
-    --color-secondary: #99a1af;
-    --color-brand: #000;
+    --color-secondary: #f3f4f6;
+    --color-brand: #1447e6;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
