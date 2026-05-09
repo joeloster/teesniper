@@ -10,6 +10,7 @@ import Spinner from "../components/Spinner.jsx";
 import WatchCard from "../components/WatchCard.jsx";
 import Dropdown from "../components/Dropdown.jsx";
 import Calendar from "../icons/Calendar.jsx";
+import Check from "../icons/Check.jsx";
 
 function Dashboard() {
 	// getAllClubs
@@ -64,9 +65,7 @@ function Dashboard() {
 		courseId: courseId,
 	};
 
-	const isNotValidCredentials =
-		!formattedDate || !formattedFromStartTime || !formattedToStartTime || !players || !courseId;
-
+	const [successfulCreate, setSuccessfulCreate] = useState(false);
 	function handleCreateWatch(payload) {
 		createWatch(payload, {
 			onSuccess: () => {
@@ -76,10 +75,22 @@ function Dashboard() {
 				setToStartTime(["33", "22.00"]);
 				setPlayers(1);
 				setCourse(null);
-				// trigger user feedback
+				setSuccessfulCreate(true);
 			},
 		});
 	}
+
+	useEffect(() => {
+		if (!successfulCreate) return;
+		const timeout = setTimeout(() => {
+			setSuccessfulCreate(false);
+		}, 2000);
+
+		return () => clearTimeout(timeout);
+	}, [successfulCreate]);
+
+	const isNotValidCredentials =
+		!formattedDate || !formattedFromStartTime || !formattedToStartTime || !players || !courseId;
 
 	const [activeTab, setActiveTab] = useState(0);
 
@@ -155,13 +166,23 @@ function Dashboard() {
 						</div>
 					</div>
 
-					<button
-						disabled={isNotValidCredentials}
-						onClick={() => handleCreateWatch(payload)}
-						className="flex justify-center items-center text-sm text-white bg-brand rounded-xl p-2 w-full min-h-10 disabled:opacity-70 mt-auto"
-					>
-						Skapa bevakning
-					</button>
+					<div className="mt-auto w-full flex flex-col gap-2">
+						{successfulCreate && (
+							<div className={`flex items-center gap-4 p-2 border border-secondary rounded-xl`}>
+								<div className="bg-green-300 h-6 w-6 rounded-full text-white flex justify-center items-center">
+									<Check />
+								</div>
+								<p className="text-primary text-sm">Bevakninng skapad</p>
+							</div>
+						)}
+						<button
+							disabled={isNotValidCredentials}
+							onClick={() => handleCreateWatch(payload)}
+							className="flex justify-center items-center text-sm text-white bg-brand rounded-xl p-2 w-full min-h-10 disabled:opacity-70 mt-auto"
+						>
+							Skapa bevakning
+						</button>
+					</div>
 				</div>
 				<div
 					className={`w-full my-2 p-2 overflow-hidden ${activeTab !== 1 ? "hidden lg:grid lg:grid-rows-[auto_1fr] lg:h-4/5 lg:gap-4" : "h-full grid grid-rows-[auto_1fr] gap-4"}`}
