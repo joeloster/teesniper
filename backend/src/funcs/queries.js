@@ -24,6 +24,14 @@ export function getAllCourses() {
 	return db.prepare("SELECT * FROM courses").all();
 }
 
+export function getAllCoursesByClubId(clubId) {
+	return db.prepare("SELECT * FROM courses WHERE club_id = ?").all(clubId);
+}
+
+export function getAllclubs() {
+	return db.prepare("SELECT * FROM clubs").all();
+}
+
 export function checkDuplicateEmail(email) {
 	return db.prepare("SELECT 1 FROM users WHERE email = ?").get(email);
 }

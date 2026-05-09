@@ -13,14 +13,13 @@ import Calendar from "../icons/Calendar.jsx";
 import Check from "../icons/Check.jsx";
 
 function Dashboard() {
-	// getAllClubs
-	// baserat på vald klubb kommer jag ha id --> getCoursesById(clubId)
-	// rendera dessa i dropdown
-
 	const queryClient = useQueryClient();
 	const { mutate: createWatch } = useMutate("createWatch", "POST");
-	const courses = useGet("getAllCourses");
 	const userWatches = useGet("getUserWatches");
+	const clubs = useGet("getClubs");
+
+	const [club, setClub] = useState(null);
+	const coursesByClub = useGet(`getCoursesByClub/${club?.id}`, { enabled: !!club }, [club?.id]);
 
 	const [showActiveWatches, setShowActiveWatches] = useState(true);
 
@@ -29,7 +28,7 @@ function Dashboard() {
 	const watchesToRender = showActiveWatches ? activeWatches : pastWatches;
 
 	const [date, setDate] = useState(dayjs());
-	const formattedDate = date.toISOString().split("T")[0];
+	const formattedDate = date.format("YYYY-MM-DD");
 
 	function formatTimes(timeInput) {
 		const devided = timeInput[1].split(".");
@@ -75,6 +74,7 @@ function Dashboard() {
 				setToStartTime(["33", "22.00"]);
 				setPlayers(1);
 				setCourse(null);
+				setClub(null);
 				setSuccessfulCreate(true);
 			},
 		});
@@ -114,7 +114,7 @@ function Dashboard() {
 					</button>
 				</div>
 				<div
-					className={`w-full p-2 gap-4 my-2 flex flex-col lg:h-4/5 ${
+					className={`w-full p-2 gap-2 my-2 flex flex-col lg:h-4/5 ${
 						activeTab !== 0 ? "hidden lg:flex" : "flex h-full"
 					}`}
 				>
@@ -151,16 +151,25 @@ function Dashboard() {
 					</div>
 
 					<div className="flex flex-col gap-2 w-full p-2 rounded">
+						<p className="text-primary text-sm">Välj klubb</p>
+						{clubs.isPending ? (
+							<Spinner color="#000" size={16} />
+						) : (
+							<Dropdown values={clubs.data.data} value={club?.name} callback={setClub} useNameProp />
+						)}
+					</div>
+
+					<div className="flex flex-col gap-2 w-full p-2 rounded">
 						<p className="text-primary text-sm">Välj bana</p>
-						<div className="flex gap-2 items-center justify-center w-full min-w-0">
-							{courses.isPending ? (
-								<Spinner color="#000" size={16} />
+						<div className="flex gap-2 w-full min-w-0">
+							{coursesByClub.isPending ? (
+								<p className="text-brand text-xs">Välj klubb först</p>
 							) : (
 								<Dropdown
-									values={courses.data.data}
+									values={coursesByClub.data.data}
 									value={course?.name}
 									callback={setCourse}
-									isCourses
+									useNameProp
 								/>
 							)}
 						</div>

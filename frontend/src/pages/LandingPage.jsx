@@ -13,7 +13,9 @@ function LandingPage() {
 					<p className="text-primary text-xl text-center">
 						Bevaka starttider på dina favorit klubbar - missa aldrig en tid
 					</p>
-					<p className="text-primary text-xs text-center mt-4">v1.0 - Trockshammar GK</p>
+					<p className="text-primary text-xs text-center mt-4">
+						v1.1 - Trockshammar GK, Mälarö GK, Salems GK
+					</p>
 				</div>
 				<button
 					className="mb-6 mt-auto flex flex-col items-center text-primary animate-bounce opacity-70 hover:opacity-100"

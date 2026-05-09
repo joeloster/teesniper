@@ -60,7 +60,7 @@ async function workflow() {
 					to: user.email,
 					subject: "Tillgängliga starttider matchar din bevakning!",
 					html: `
-						<p>Tjena! Nu finns det tillgängliga starttider som du bevakat:</p>
+						<p>Tjena! Nu finns det tillgängliga starttider som du bevakat på <p><strong>${course.club_name}</strong></p>:</p>
 						<p><strong>${matchingTimes.join(", ")}</strong></p>
 						<p>för <strong>${watch.players}</strong> personer</p>
 						<p>på <strong>${course.name}</strong> den <strong>${date}</strong></p>

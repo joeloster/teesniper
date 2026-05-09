@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 
-function Dropdown({ values, value, callback, isTimes, isCourses }) {
+function Dropdown({ values, value, callback, isTimes, useNameProp }) {
 	const [open, setOpen] = useState(false);
 	const ref = useRef(null);
 
@@ -38,7 +38,7 @@ function Dropdown({ values, value, callback, isTimes, isCourses }) {
 						onClick={() => handleSelect(v)}
 						className="p-2 text-sm cursor-pointer bg-white rounded hover:bg-gray-50"
 					>
-						{isTimes ? v[1] : isCourses ? v.name : v}
+						{isTimes ? v[1] : useNameProp ? v.name : v}
 					</div>
 				))}
 			</div>

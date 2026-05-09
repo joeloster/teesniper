@@ -6,6 +6,8 @@ import logout from "./auth/logout.js";
 import getUserWatchesHandler from "./api/getUserWatchesHandler.js";
 import getAllCoursesHandler from "./api/getAllCoursesHandler.js";
 import getCourseHandler from "./api/getCourseHandler.js";
+import getAllClubsHandler from "./api/getAllClubsHandler.js";
+import getCoursesByClubHandler from "./api/getCoursesByClubHandler.js";
 import deactivateWatchHandler from "./api/deactivateWatchHandler.js";
 import createWatchHandler from "./api/createWatchHandler.js";
 
@@ -24,6 +26,9 @@ router.get("/verifyAuth", authenticateUser, (req, res) => {
 router.get("/getUserWatches", authenticateUser, getUserWatchesHandler);
 router.get("/getAllCourses", getAllCoursesHandler);
 router.get("/getCourse/:courseId", getCourseHandler);
+router.get("/getClubs", getAllClubsHandler);
+router.get("/getCoursesByClub/:clubId", getCoursesByClubHandler);
+
 router.post("/createWatch", authenticateUser, createWatchHandler);
 router.patch("/deactivateWatch", authenticateUser, deactivateWatchHandler);
 
