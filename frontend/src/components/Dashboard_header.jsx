@@ -24,8 +24,8 @@ function Dashboard_header() {
 	}, [activeLogout]);
 
 	return (
-		<div className="flex items-center justify-between p-3 fixed top-0 z-10 w-full bg-white h-[3.5rem]">
-			<a href="/" className="text-2xl hover:text-primary/80">
+		<div className="flex items-center justify-between py-3 px-5 fixed top-0 z-10 w-full bg-white h-[3.5rem]">
+			<a href="/" className="text-2xl tracking-wider text-brand hover:opacity-80">
 				GolfWatch
 			</a>
 			<div className="flex items-center gap-4">
