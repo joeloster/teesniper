@@ -100,7 +100,7 @@ function LoginPanel() {
 					<div className="relative">
 						<input
 							type={showPassword ? "text" : "password"}
-							placeholder="Du123"
+							placeholder="Ditt-namn123"
 							className={`px-2 text-sm border ${passwordError ? "border-red-800" : "border-gray-300"} rounded-lg p-1.5 w-full`}
 							value={password}
 							onChange={(e) => setPassword(e.target.value)}
