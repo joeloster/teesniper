@@ -1,6 +1,6 @@
 export const TIMEOPTIONS = Object.fromEntries(
-	Array.from({ length: 33 }, (_, i) => {
-		const totalMinutes = 6 * 60 + i * 30;
+	Array.from({ length: 37 }, (_, i) => {
+		const totalMinutes = 4 * 60 + i * 30;
 		const hours = Math.floor(totalMinutes / 60)
 			.toString()
 			.padStart(2, "0");

@@ -42,8 +42,8 @@ function Dashboard() {
 		return `${hours}:${minutes}:00`;
 	}
 
-	const [fromStartTime, setFromStartTime] = useState(["0", "06.00"]);
-	const [toStartTime, setToStartTime] = useState(["33", "22.00"]);
+	const [fromStartTime, setFromStartTime] = useState(["0", "04.00"]);
+	const [toStartTime, setToStartTime] = useState(["36", "22.00"]);
 
 	const fromStartTimeOptions = Object.entries(TIMEOPTIONS).slice(0, Number(toStartTime[0]));
 	const toStartTimeOptions = Object.entries(TIMEOPTIONS).slice(Number(fromStartTime[0]) + 1);
