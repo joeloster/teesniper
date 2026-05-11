@@ -8,6 +8,7 @@ async function getTimeTable(date, clubId, courseId, origin) {
 			Origin: origin,
 			Referer: origin + "/",
 		},
+		signal: AbortSignal.timeout(25000),
 	});
 
 	const data = await timeTable.json();

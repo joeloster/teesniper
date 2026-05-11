@@ -31,9 +31,15 @@ async function workflow() {
 		}
 
 		const course = courseCache.get(courseId);
-
-		const res = await getTimeTable(date, course.club_id, course.id, course.origin_url);
-		responseByDateAndCourse.set(key, res.slots);
+		try {
+			const res = await getTimeTable(date, course.club_id, course.id, course.origin_url);
+			responseByDateAndCourse.set(key, res.slots);
+		} catch (error) {
+			console.log(
+				`Falied to fetch timetable for course: ${course.id} on club: ${course.club_id} on date: ${date}`,
+				error,
+			);
+		}
 	}
 
 	for (const [key, watchesForDateAndCourse] of watchesByDateAndCourse) {
