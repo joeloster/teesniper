@@ -8,3 +8,5 @@ export const TIMEOPTIONS = Object.fromEntries(
 		return [i, `${hours}.${minutes}`];
 	}),
 );
+
+export const BRAND = "TeeSniper";

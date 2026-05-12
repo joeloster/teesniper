@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useAuthContext } from "../misc/AuthContext.jsx";
 import useMutate from "../api/useMutate.js";
 import Logout from "../icons/Logout.jsx";
+import { BRAND } from "../misc/constants.js";
 
 function Dashboard_header() {
 	const [activeLogout, setActiveLogout] = useState(false);
@@ -26,7 +27,7 @@ function Dashboard_header() {
 	return (
 		<div className="flex items-center justify-between py-3 px-5 fixed top-0 z-10 w-full bg-white h-[3.5rem]">
 			<a href="/" className="text-2xl tracking-wider text-brand hover:opacity-80">
-				GolfWatch
+				{BRAND}
 			</a>
 			<div className="flex items-center gap-4">
 				{activeLogout && (

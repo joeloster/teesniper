@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import ChevronDown from "../icons/ChevronDown.jsx";
 import LoginPanel from "../components/LoginPanel.jsx";
+import { BRAND } from "../misc/constants.js";
 
 function LandingPage() {
 	const loginRef = useRef(null);
@@ -35,7 +36,7 @@ function LandingPage() {
 							/>
 
 							<div className="flex flex-col items-center gap-2 p-46">
-								<p className="text-brand text-6xl tracking-wider font-semibold">GolfWatch</p>
+								<p className="text-brand text-6xl tracking-wider font-semibold">{BRAND}</p>
 								<p className="text-primary text-xs lg:text-lg tracking-wider text-center">
 									Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
 								</p>
@@ -64,7 +65,7 @@ function LandingPage() {
 					</div>
 				</div>
 				<div className="mt-auto h-svh w-full flex flex-col items-center justify-center gap-2 lg:hidden px-6">
-					<p className="text-brand text-6xl tracking-wider font-semibold">GolfWatch</p>
+					<p className="text-brand text-6xl tracking-wider font-semibold">{BRAND}</p>
 					<p className="text-primary text-xs lg:text-lg tracking-wider text-center">
 						Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
 					</p>
