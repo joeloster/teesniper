@@ -4,17 +4,20 @@ import { useAuthContext } from "../misc/AuthContext.jsx";
 import useMutate from "../api/useMutate.js";
 import Logout from "../icons/Logout.jsx";
 import { BRAND } from "../misc/constants.js";
+import { useQueryClient } from "@tanstack/react-query";
 
 function Dashboard_header() {
+	const queryClient = useQueryClient();
 	const [activeLogout, setActiveLogout] = useState(false);
 	const { email } = useAuthContext();
-	const { mutate } = useMutate("logout", "POST");
 	const navigate = useNavigate();
 
-	function logout() {
-		mutate();
-		navigate("/");
-	}
+	const { mutate: logout } = useMutate("logout", "POST", {
+		onSuccess: () => {
+			queryClient.clear();
+			navigate("/");
+		},
+	});
 
 	useEffect(() => {
 		if (activeLogout) {

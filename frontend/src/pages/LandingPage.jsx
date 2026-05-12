@@ -1,10 +1,20 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import ChevronDown from "../icons/ChevronDown.jsx";
 import LoginPanel from "../components/LoginPanel.jsx";
 import { BRAND } from "../misc/constants.js";
+import useGet from "../api/useGet.js";
 
 function LandingPage() {
 	const loginRef = useRef(null);
+	const navigate = useNavigate();
+	const { data } = useGet("verifyAuth", {
+		onSuccess: () => navigate("/dashboard"),
+	});
+
+	useEffect(() => {
+		if (data) navigate("/dashboard");
+	}, [data]);
 
 	return (
 		<div className="h-svh">
