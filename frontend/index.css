@@ -8,7 +8,8 @@ button {
     --color-primary: #364153;
     --color-secondary: #f3f4f6;
     /* --color-brand: #1447e6; blå */
-    --color-brand: #1b572b;
+    /* --color-brand: #1b572b; mörkare grön */
+    --color-brand: #407d50;
 }
 
 .no-scrollbar::-webkit-scrollbar {
