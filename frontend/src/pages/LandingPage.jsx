@@ -1,6 +1,7 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ChevronDown from "../icons/ChevronDown.jsx";
+import ArrowRight from "../icons/ArrowRight.jsx";
 import LoginPanel from "../components/LoginPanel.jsx";
 import { BRAND } from "../misc/constants.js";
 import useGet from "../api/useGet.js";
@@ -16,72 +17,54 @@ function LandingPage() {
 		if (data) navigate("/dashboard");
 	}, [data]);
 
+	const [isSmallScreen, setIsSmallScreen] = useState(false);
+	useEffect(() => {
+		const handleResize = () => {
+			setIsSmallScreen(window.innerWidth < 1120);
+		};
+
+		handleResize();
+
+		window.addEventListener("resize", handleResize);
+		return () => window.removeEventListener("resize", handleResize);
+	}, []);
+
+	const styles = !isSmallScreen
+		? {
+				backgroundImage: "url(/bgImage.png)",
+				height: "100vh",
+				backgroundSize: "cover",
+			}
+		: { background: "linear-gradient(to bottom, white 0%, #aed0ff 50%, white 100%)" };
+
 	return (
 		<div className="h-svh">
-			<div
-				className="h-svh w-full flex flex-col items-center justify-center"
-				style={{ background: "linear-gradient(to bottom, white 0%, #aed0ff 50%, white 100%)" }}
-			>
-				<div className="mt-auto hidden lg:block">
-					<div className="flex flex-col">
-						<svg width="100%" height="4">
-							<line
-								x1="0"
-								y1="2"
-								x2="100%"
-								y2="2"
-								stroke="#99a1af"
-								strokeWidth="2"
-								strokeDasharray="15 10"
-							/>
-						</svg>
-
-						<div className="flex px-15 -my-13">
-							<div
-								style={{
-									borderLeft: "2px dashed #99a1af",
-									borderImage:
-										"repeating-linear-gradient(#99a1af 0, #99a1af 15px, transparent 0, transparent 25px) 1",
-								}}
-							/>
-
-							<div className="flex flex-col items-center gap-2 p-46">
-								<p className="text-brand text-6xl tracking-wider font-semibold">{BRAND}</p>
-								<p className="text-primary text-xs lg:text-lg tracking-wider text-center">
-									Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
-								</p>
-							</div>
-
-							<div
-								style={{
-									borderLeft: "2px dashed #99a1af",
-									borderImage:
-										"repeating-linear-gradient(#99a1af 0, #99a1af 15px, transparent 0, transparent 25px) 1",
-								}}
-							/>
-						</div>
-
-						<svg width="100%" height="4">
-							<line
-								x1="0"
-								y1="2"
-								x2="100%"
-								y2="2"
-								stroke="#99a1af"
-								strokeWidth="2"
-								strokeDasharray="15 10"
-							/>
-						</svg>
+			<div className="h-svh w-full flex flex-col" style={styles}>
+				{!isSmallScreen ? (
+					<div className="flex flex-col gap-2 p-16 pt-24">
+						<p className="text-brand text-7xl tracking-wider font-semibold">{BRAND}</p>
+						<p className="text-primary text-xs lg:text-lg tracking-wider">
+							Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
+						</p>
+						<button
+							className="w-fit text-brand/80 text-sm flex gap-1 items-center pt-4"
+							onClick={() => loginRef.current.scrollIntoView({ behavior: "smooth" })}
+						>
+							<p>Kom igång nu</p>
+							<ArrowRight size="16" />
+						</button>
 					</div>
-				</div>
-				<div className="mt-auto h-svh w-full flex flex-col items-center justify-center gap-2 lg:hidden px-6">
-					<p className="text-brand text-6xl tracking-wider font-semibold">{BRAND}</p>
-					<p className="text-primary text-xs lg:text-lg tracking-wider text-center">
-						Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
-					</p>
-				</div>
+				) : (
+					<div className="mt-auto h-svh w-full flex flex-col items-center justify-center gap-2 px-6">
+						<p className="text-brand text-6xl tracking-wider font-semibold">{BRAND}</p>
+						<p className="text-primary text-xs lg:text-lg tracking-wider text-center">
+							Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
+						</p>
+					</div>
+				)}
+
 				<button
-					className="mb-6 mt-auto flex flex-col items-center text-primary animate-bounce opacity-70 hover:opacity-100"
+					className="pb-6 mt-auto flex flex-col items-center text-primary animate-bounce opacity-70 hover:opacity-100"
 					onClick={() => loginRef.current.scrollIntoView({ behavior: "smooth" })}
 				>
 					<p>Logga in</p>

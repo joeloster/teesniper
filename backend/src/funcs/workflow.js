@@ -42,12 +42,12 @@ async function workflow() {
 		}
 	}
 
-	for (const [key, watchesForDateAndCourse] of watchesByDateAndCourse) {
+	for (const [key, watches] of watchesByDateAndCourse) {
 		const [date, courseId] = key.split("|||");
-		const responseForDateAndCourse = responseByDateAndCourse.get(key);
+		const response = responseByDateAndCourse.get(key);
 
-		for (const watch of watchesForDateAndCourse) {
-			const matches = responseForDateAndCourse.filter(
+		for (const watch of watches) {
+			const matches = response.filter(
 				(res) =>
 					res.availablity.bookable &&
 					!res.isLocked &&
@@ -57,7 +57,6 @@ async function workflow() {
 
 			if (matches.length > 0) {
 				const matchingTimes = matches.map((match) => formatToSwedishTime(match.time).split(" ")[1]);
-				console.log(matchingTimes);
 
 				const user = getUserById(watch.user_id);
 				const course = courseCache.get(courseId);
