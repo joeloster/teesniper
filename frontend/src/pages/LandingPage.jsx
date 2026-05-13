@@ -47,7 +47,7 @@ function LandingPage() {
 							Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
 						</p>
 						<button
-							className="w-fit text-brand/80 text-sm flex gap-1 items-center pt-4"
+							className="w-fit text-brand/80 text-sm flex gap-1 items-center mt-4"
 							onClick={() => loginRef.current.scrollIntoView({ behavior: "smooth" })}
 						>
 							<p>Kom igång nu</p>

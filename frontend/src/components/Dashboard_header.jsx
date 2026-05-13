@@ -32,13 +32,18 @@ function Dashboard_header() {
 			<a href="/" className="text-2xl tracking-wider text-brand hover:opacity-80">
 				{BRAND}
 			</a>
-			<div className="flex items-center gap-4">
+
+			<div className="flex gap-5 items-center">
 				{activeLogout && (
-					<button onClick={() => logout()} className="text-red-800">
-						<Logout size="20" />
+					<button
+						onClick={() => logout()}
+						className="text-primary flex items-center gap-1 p-2 shadow rounded-xl"
+					>
+						<Logout size="18" />
+						<p className="text-sm">Logga ut</p>
 					</button>
 				)}
-				<button onClick={() => setActiveLogout((prev) => !prev)} className="hover:text-primary/80">
+				<button onClick={() => setActiveLogout((prev) => !prev)} className="text-primary hover:text-primary/80">
 					{email.split("@")[0]}
 				</button>
 			</div>
