@@ -44,7 +44,7 @@ function LandingPage() {
 					<div className="flex flex-col gap-2 p-16 pt-24">
 						<p className="text-brand text-7xl tracking-wider font-semibold">{BRAND}</p>
 						<p className="text-primary text-xs lg:text-lg tracking-wider">
-							Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
+							Bevaka starttider på dina favoritklubbar - missa aldrig en tid igen
 						</p>
 						<button
 							className="w-fit text-brand/80 text-sm flex gap-1 items-center mt-4"
@@ -58,7 +58,7 @@ function LandingPage() {
 					<div className="mt-auto h-svh w-full flex flex-col items-center justify-center gap-2 px-6">
 						<p className="text-brand text-6xl tracking-wider font-semibold">{BRAND}</p>
 						<p className="text-primary text-xs lg:text-lg tracking-wider text-center">
-							Bevaka starttider på dina favorit klubbar - missa aldrig en tid igen
+							Bevaka starttider på dina favoritklubbar - missa aldrig en tid igen
 						</p>
 					</div>
 				)}
