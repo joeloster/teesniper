@@ -4,8 +4,9 @@ import formatToSwedishTime from "./formatToSwedishTime.js";
 import isTimeOverlap from "./isTimeOverlap.js";
 import { getAllActiveWatches, deactivateAndNotifyWatch, getUserById } from "./queries.js";
 import resend from "../resend.js";
-import { DEV_EMAIL } from "../consts.js";
+import { DEV_EMAIL, PROD_EMAIL } from "../consts.js";
 import { getCourse } from "./queries.js";
+import emailGenerator from "./emailGenerator.js";
 
 async function workflow() {
 	const watchesByDateAndCourse = new Map();
@@ -61,18 +62,14 @@ async function workflow() {
 				const user = getUserById(watch.user_id);
 				const course = courseCache.get(courseId);
 
+				const DEV = false;
+				const FROM = DEV ? DEV_EMAIL : PROD_EMAIL;
+				const emailHtml = emailGenerator(course, date, watch, matchingTimes);
 				const response = await resend.emails.send({
-					from: DEV_EMAIL,
+					from: FROM,
 					to: user.email,
 					subject: "Tillgängliga starttider matchar din bevakning!",
-					html: `
-						<p style="color: #1447e6; font-size: 16px;">TeeSniper</p>
-						<p>Tjena! Nu finns det tillgängliga starttider som du bevakat på <p><strong>${course.club_name}</strong></p>:</p>
-						<p><strong>${matchingTimes.join(", ")}</strong></p>
-						<p>för <strong>${watch.players}</strong> personer</p>
-						<p>på <strong>${course.name}</strong> den <strong>${date}</strong></p>
-						<a href="${course.origin_url}">Gå till klubbens hemisda</a>
-						`,
+					html: emailHtml,
 				});
 
 				if (response.error) {
