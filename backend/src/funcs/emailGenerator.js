@@ -1,3 +1,11 @@
+function formatDate(dateStr) {
+	return new Intl.DateTimeFormat("sv-SE", {
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+	}).format(new Date(dateStr));
+}
+
 function emailGenerator(course, date, watch, matchingTimes) {
 	return `
         <div style="max-width:520px;margin:0 auto;font-family:sans-serif;background:#ffffff;border:1px solid #d4e2d8;border-radius:12px;overflow:hidden;">
@@ -25,7 +33,7 @@ function emailGenerator(course, date, watch, matchingTimes) {
                 <td width="50%" valign="top" style="padding-left:6px;padding-bottom:12px;">
                 <div style="background:#f2f7f4;border-radius:8px;padding:14px 16px;height:100%;box-sizing:border-box;">
                     <p style="font-size:12px;color:#6b8f75;margin:0 0 4px;text-transform:uppercase;letter-spacing:0.05em;">Datum</p>
-                    <p style="font-size:14px;font-weight:500;color:#1f2e24;margin:0;">${date}</p>
+                    <p style="font-size:14px;font-weight:500;color:#1f2e24;margin:0;">${formatDate(date)}</p>
                 </div>
                 </td>
             </tr>
