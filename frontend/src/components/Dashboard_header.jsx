@@ -33,7 +33,7 @@ function Dashboard_header() {
 				{BRAND}
 			</a>
 
-			<div className="flex gap-5 items-center">
+			<div className="flex gap-3 lg:gap-5 items-center">
 				{activeLogout && (
 					<button
 						onClick={() => logout()}
