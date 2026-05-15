@@ -24,4 +24,5 @@ export const authFeedbackMessages = {
 		</div>
 	),
 	wrongCredentials: <p className="text-xs text-red-800">Fel email / lösenord</p>,
+	rateLimited: <p className="text-xs text-red-800">För många försök. Försök igen om 15 minuter</p>,
 };

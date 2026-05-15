@@ -56,7 +56,11 @@ function LoginPanel() {
 			navigate("/dashboard");
 		},
 		onError: (error) => {
-			validate();
+			if (error?.status === 429) {
+				setFeedbackMessage("rateLimited");
+			} else {
+				validate();
+			}
 		},
 	});
 

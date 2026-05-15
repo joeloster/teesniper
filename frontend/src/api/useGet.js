@@ -5,8 +5,7 @@ function useGet(endpoint, options = {}, key = []) {
 	return useQuery({
 		queryKey: [endpoint, ...key],
 		queryFn: async () => {
-			const { ok, data } = await fetcher(endpoint);
-			if (!ok) throw new Error(`Failed to fetch at endpoint: ${endpoint}`);
+			const { data } = await fetcher(endpoint);
 			return data;
 		},
 		...options,

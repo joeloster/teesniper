@@ -4,8 +4,7 @@ import fetcher from "./fetcher.js";
 function useMutate(endpoint, method, options = {}) {
 	return useMutation({
 		mutationFn: async (body) => {
-			const { ok, data } = await fetcher(endpoint, method, body);
-			if (!ok) throw new Error(`Failed to fetch at endpoint: ${endpoint}`);
+			const { data } = await fetcher(endpoint, method, body);
 			return data;
 		},
 		...options,

@@ -10,7 +10,7 @@ import Spinner from "../components/Spinner.jsx";
 import WatchCard from "../components/WatchCard.jsx";
 import Dropdown from "../components/Dropdown.jsx";
 import Calendar from "../icons/Calendar.jsx";
-import Check from "../icons/Check.jsx";
+import { createWatchFeedbackMessage } from "../misc/createWatchFeedbackMessage.jsx";
 
 function Dashboard() {
 	const queryClient = useQueryClient();
@@ -64,7 +64,7 @@ function Dashboard() {
 		courseId: courseId,
 	};
 
-	const [successfulCreate, setSuccessfulCreate] = useState(false);
+	const [tryCreateMessage, setTryCreateMessage] = useState(false);
 	function handleCreateWatch(payload) {
 		createWatch(payload, {
 			onSuccess: () => {
@@ -75,19 +75,32 @@ function Dashboard() {
 				setPlayers(1);
 				setCourse(null);
 				setClub(null);
-				setSuccessfulCreate(true);
+				setTryCreateMessage("successful");
+			},
+			onError: (error) => {
+				if (error?.status === 429) {
+					setTryCreateMessage("ratelimit");
+				} else {
+					setTryCreateMessage("unsuccessful");
+				}
+				setDate(dayjs());
+				setFromStartTime(["0", "06.00"]);
+				setToStartTime(["33", "22.00"]);
+				setPlayers(1);
+				setCourse(null);
+				setClub(null);
 			},
 		});
 	}
 
 	useEffect(() => {
-		if (!successfulCreate) return;
+		if (tryCreateMessage === "") return;
 		const timeout = setTimeout(() => {
-			setSuccessfulCreate(false);
+			setTryCreateMessage("");
 		}, 2000);
 
 		return () => clearTimeout(timeout);
-	}, [successfulCreate]);
+	}, [tryCreateMessage]);
 
 	const isNotValidCredentials =
 		!formattedDate || !formattedFromStartTime || !formattedToStartTime || !players || !courseId;
@@ -176,14 +189,7 @@ function Dashboard() {
 					</div>
 
 					<div className="mt-auto w-full flex flex-col gap-2">
-						{successfulCreate && (
-							<div className={`flex items-center gap-4 p-2 border border-secondary rounded-xl`}>
-								<div className="bg-green-300 h-6 w-6 rounded-full text-white flex justify-center items-center">
-									<Check />
-								</div>
-								<p className="text-primary text-sm">Bevakninng skapad</p>
-							</div>
-						)}
+						{createWatchFeedbackMessage[tryCreateMessage]}
 						<button
 							disabled={isNotValidCredentials}
 							onClick={() => handleCreateWatch(payload)}

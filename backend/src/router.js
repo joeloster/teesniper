@@ -10,14 +10,20 @@ import getAllClubsHandler from "./api/getAllClubsHandler.js";
 import getCoursesByClubHandler from "./api/getCoursesByClubHandler.js";
 import deactivateWatchHandler from "./api/deactivateWatchHandler.js";
 import createWatchHandler from "./api/createWatchHandler.js";
+import {
+	rateLimiterRegister,
+	rateLimitLogin,
+	rateLimitCreateWatchMinute,
+	rateLimitCreateWatchHour,
+} from "./middleware/rateLimits.js";
 
 import getUserHandler from "./api/admin/getUserHandler.js";
 import getUserWatchesHandlerAdmin from "./api/admin/getUserWatchesAdmin.js";
 
 const router = express.Router();
 
-router.post("/register", register);
-router.post("/login", login);
+router.post("/register", rateLimiterRegister, register);
+router.post("/login", rateLimitLogin, login);
 router.post("/logout", logout);
 router.get("/verifyAuth", authenticateUser, (req, res) => {
 	return res.status(200).json({ message: "Ok", email: req.user.email });
@@ -29,7 +35,7 @@ router.get("/getCourse/:courseId", getCourseHandler);
 router.get("/getClubs", getAllClubsHandler);
 router.get("/getCoursesByClub/:clubId", getCoursesByClubHandler);
 
-router.post("/createWatch", authenticateUser, createWatchHandler);
+router.post("/createWatch", authenticateUser, rateLimitCreateWatchMinute, rateLimitCreateWatchHour, createWatchHandler);
 router.patch("/deactivateWatch", authenticateUser, deactivateWatchHandler);
 
 // admin
