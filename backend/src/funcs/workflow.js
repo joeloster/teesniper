@@ -47,6 +47,8 @@ async function workflow() {
 		const [date, courseId] = key.split("|||");
 		const response = responseByDateAndCourse.get(key);
 
+		if (!response) continue;
+
 		for (const watch of watches) {
 			const matches = response.filter(
 				(res) =>
@@ -65,18 +67,20 @@ async function workflow() {
 				const DEV = false;
 				const FROM = DEV ? DEV_EMAIL : PROD_EMAIL;
 				const emailHtml = emailGenerator(course, date, watch, matchingTimes);
-				const response = await resend.emails.send({
+				const res = await resend.emails.send({
 					from: FROM,
 					to: user.email,
 					subject: "Tillgängliga starttider matchar din bevakning!",
 					html: emailHtml,
 				});
 
-				if (response.error) {
-					console.error("Error sending email:", response.error);
+				if (res.error) {
+					console.error("Error sending email:", res.error);
+				} else {
+					deactivateAndNotifyWatch(watch.id);
 				}
 
-				deactivateAndNotifyWatch(watch.id);
+				// fundera på att deaktivera watches som är expired här direkt
 			}
 		}
 	}

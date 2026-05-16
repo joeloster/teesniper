@@ -9,7 +9,9 @@ export function deactivateAndNotifyWatch(watchId) {
 }
 
 export function deactivatePastWatches() {
-	db.prepare("UPDATE watches SET is_active = 0 WHERE is_active = 1 AND to_start_time < DATETIME('now')").run();
+	db.prepare(
+		"UPDATE watches SET is_active = 0 WHERE is_active = 1 AND (date || ' ' || to_start_time) < DATETIME('now')",
+	).run();
 }
 
 export function deactivateWatch(watchId, userId) {

@@ -11,6 +11,10 @@ async function getTimeTable(date, clubId, courseId, origin) {
 		signal: AbortSignal.timeout(25000),
 	});
 
+	if (!timeTable.ok) {
+		throw new Error(`HTTP ${timeTable.status} for course ${courseId}`);
+	}
+
 	const data = await timeTable.json();
 	return data;
 }

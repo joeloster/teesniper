@@ -5,6 +5,7 @@ import { deactivatePastWatches } from "./queries.js";
 const TZ = "Europe/Stockholm";
 
 let isRunning = false;
+let count = 0;
 export function triggerWorkflow() {
 	cron.schedule(
 		"0 */5 6-23 * * *",
@@ -14,6 +15,10 @@ export function triggerWorkflow() {
 
 			try {
 				await workflow();
+				console.log(count, "running", new Date().toISOString());
+				count++;
+			} catch (error) {
+				console.log(error);
 			} finally {
 				isRunning = false;
 			}
