@@ -4,7 +4,7 @@ import formatToSwedishTime from "./formatToSwedishTime.js";
 import isTimeOverlap from "./isTimeOverlap.js";
 import { getAllActiveWatches, deactivateAndNotifyWatch, getUserById } from "./queries.js";
 import resend from "../resend.js";
-import { DEV_EMAIL, PROD_EMAIL } from "../consts.js";
+import { DEV_EMAIL, PROD_EMAIL, IS_DEV } from "../consts.js";
 import { getCourse } from "./queries.js";
 import emailGenerator from "./emailGenerator.js";
 
@@ -64,8 +64,7 @@ async function workflow() {
 				const user = getUserById(watch.user_id);
 				const course = courseCache.get(courseId);
 
-				const DEV = false;
-				const FROM = DEV ? DEV_EMAIL : PROD_EMAIL;
+				const FROM = IS_DEV ? DEV_EMAIL : PROD_EMAIL;
 				const emailHtml = emailGenerator(course, date, watch, matchingTimes);
 				const res = await resend.emails.send({
 					from: FROM,
