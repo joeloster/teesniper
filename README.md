@@ -4,6 +4,7 @@ TeeSniper let you create watches over date and timespan of your choosing on your
 Never miss a tee-time again!
 
 Link to site: https://teesniper.se/
+![picture of landingpage](/public/readmelp.png)
 
 # Creating a watch
 
@@ -14,9 +15,11 @@ Link to site: https://teesniper.se/
 - Choose course
 - Create watch and TeeSniper will do the rest
 
+![picture of dashboard](/public/readmedashboard.png)
+
 # Tech-stack
 
-Deployed on a digitalocean VPS with nginx. 
+Deployed on a digitalocean VPS with nginx.
 
 Backend (node)
 
