@@ -3,6 +3,8 @@
 TeeSniper let you create watches over date and timespan of your choosing on your favorite golf clubs in Sweden. As soon as a tee-time matching your watch becomes available you get notified.
 Never miss a tee-time again!
 
+Link to site: https://teesniper.se/
+
 # Creating a watch
 
 - Choose date from calender
@@ -20,10 +22,11 @@ Backend (node)
 
 - express server
 - better-sqlite3 database
+- Continuous tracking with node-cron jobs
 - Resend integration for notification
 - email/password authentication
 
-Frontend
+Frontend (react)
 
 - React JS
 - Tailwindcss for styling
