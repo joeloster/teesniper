@@ -5,7 +5,7 @@ Never miss a tee-time again!
 
 Link to site: https://teesniper.se/
 
-<img src="public/readmelp.png" style="width: 70%;">
+<img src="frontend/public/readmelp.png" style="width: 70%;">
 
 # Creating a watch
 
@@ -16,7 +16,7 @@ Link to site: https://teesniper.se/
 - Choose course
 - Create watch and TeeSniper will do the rest
 
-<img src="public/readmedashboard.png" style="width: 70%;">
+<img src="frontend/public/readmedashboard.png" style="width: 70%;">
 
 # Tech-stack
 
