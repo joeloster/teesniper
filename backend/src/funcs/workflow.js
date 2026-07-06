@@ -8,6 +8,7 @@ import { DEV_EMAIL, PROD_EMAIL, IS_DEV } from "../consts.js";
 import { getCourse } from "./queries.js";
 import emailGenerator from "./emailGenerator.js";
 import { smsMessage } from "../twilio.js";
+import smsGenerator from "./smsGenerator.js";
 
 async function workflow() {
 	const watchesByDateAndCourse = new Map();
@@ -74,12 +75,10 @@ async function workflow() {
 					html: emailHtml,
 				});
 
-				const smsBody =
-					"Tillgängliga starttider matchar din bevakning! Du har fått ett mail på din registrerade emailadress. Kom ihåg att kolla i skräpposten!";
-
 				if (user.phone) {
 					try {
-						await smsMessage(smsBody, user.phone);
+						const sms = smsGenerator(course, date, watch, matchingTimes);
+						await smsMessage(sms, user.phone);
 					} catch (error) {
 						console.log(error);
 					}
