@@ -3,7 +3,7 @@
 TeeSniper let you create watches over date and timespan of your choosing on your favorite golf clubs in Sweden. As soon as a tee-time matching your watch becomes available you get notified.
 Never miss a tee-time again!
 
-Link to site: https://teesniper.se/
+Link to site: https://teesniper.se/ [currently down due to off-season]
 
 <img src="frontend/public/readmelp.png" style="width: 70%;">
 
