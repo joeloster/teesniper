@@ -18,11 +18,11 @@ Link to site: https://teesniper.se/ [currently down due to off-season]
 
 <img src="frontend/public/readmedashboard.png" style="width: 70%;">
 
-# Tech-stack
+# Tech stack
 
-Deployed on a digitalocean VPS with nginx.
+Deployed on a DigitalOcean VPS with nginx.
 
-Backend (node)
+Backend (Node)
 
 - express server
 - better-sqlite3 database
@@ -30,8 +30,8 @@ Backend (node)
 - Resend integration for notification
 - email/password authentication
 
-Frontend (react)
+Frontend (React)
 
-- React JS
-- Tailwindcss for styling
+- React
+- Tailwind CSS for styling
 - Vite for fast builds
